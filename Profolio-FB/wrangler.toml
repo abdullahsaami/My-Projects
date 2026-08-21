@@ -1,0 +1,12 @@
+# Cloudflare Pages configuration for Profolio
+# https://opennext.js.org/cloudflare
+
+name = "profolio"
+compatibility_date = "2024-12-30"
+
+# nodejs_compat enables Node.js APIs needed by Firebase SDK
+compatibility_flags = ["nodejs_compat"]
+
+# _worker.js sits at .open-next root alongside cloudflare/, .build/,
+# middleware/, server-functions/ so all relative imports resolve correctly.
+pages_build_output_dir = ".open-next"

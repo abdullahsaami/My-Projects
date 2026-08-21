@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#09090b"/>
+      <stop offset="100%" stop-color="#18181b"/>
+    </linearGradient>
+    <linearGradient id="emeraldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Rounded Squircle Base -->
+  <rect width="512" height="512" rx="128" fill="url(#bgGrad)" />
+
+  <!-- Outer Border Ring -->
+  <rect x="8" y="8" width="496" height="496" rx="120" fill="none" stroke="#27272a" stroke-width="8" />
+
+  <!-- Letter P for Profolio -->
+  <path d="M 170 130 
+           L 170 380 
+           M 170 130 
+           L 270 130 
+           C 340 130, 340 260, 270 260 
+           L 170 260" 
+        fill="none" 
+        stroke="#ffffff" 
+        stroke-width="54" 
+        stroke-linecap="round" 
+        stroke-linejoin="round" />
+
+  <!-- Emerald Accent Dot for Profolio. -->
+  <circle cx="370" cy="380" r="32" fill="url(#emeraldGrad)" />
+</svg>
