@@ -1,0 +1,8 @@
+{
+  "name": "delivery-route-optimizer",
+  "version": "1.0.0",
+  "description": "Route optimization engine for delivery fleets",
+  "main": "src/index.js",
+  "scripts": { "start": "node src/index.js" },
+  "dependencies": { "express": "^4.18.2" }
+}

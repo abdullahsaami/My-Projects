@@ -1,0 +1,37 @@
+name: Weekly pull request
+
+on:
+  schedule:
+    - cron: '0 9 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  pr:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Create update branch
+        run: |
+          BRANCH="auto-update-$(date -u '+%Y%m%d')"
+          git checkout -b "$BRANCH"
+          mkdir -p logs
+          echo "$(date -u '+%Y-%m-%d %H:%M:%S UTC') - weekly update" >> logs/weekly.log
+          git config user.name "abdullahsaami"
+          git config user.email "saami@relybal.com"
+          git add logs/weekly.log
+          git commit -m "Weekly activity update"
+          git push -u origin "$BRANCH"
+          echo "BRANCH=$BRANCH" >> $GITHUB_ENV
+
+      - name: Open pull request
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh pr create --base main --head "$BRANCH" \
+            --title "Weekly activity update" \
+            --body "Automated weekly update to keep the project active." || true
