@@ -1,16 +1,19 @@
 # Data Visualization Dashboard
 
-Inspired by Apache Superset. A business intelligence and data exploration platform
-for turning raw data into interactive charts, dashboards and reports.
+Interactive data visualization dashboard with charts, filters and summary cards.
 
 ## Features
-- SQL-based data exploration
-- Interactive charts and dashboards
-- Role-based access and sharing
-- Scheduled reports
+- Bar, line and pie charts (Chart.js)
+- Region and year filters
+- Summary cards (revenue, units, regions, records)
+- REST API for sales data and summaries
+
+## Run
+```bash
+npm install
+npm start
+```
+Open http://localhost:3000
 
 ## Stack
-Python, React, Apache Superset, PostgreSQL, Redis
-
-## Telemetry test
-Small change to verify contribution and PR flow.
+Node.js, Express, Chart.js, HTML/CSS

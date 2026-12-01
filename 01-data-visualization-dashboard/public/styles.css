@@ -1,0 +1,12 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: system-ui, -apple-system, sans-serif; background: #0f172a; color: #e2e8f0; padding: 20px; }
+h1 { margin-bottom: 16px; font-size: 24px; }
+.filters { display: flex; gap: 12px; margin-bottom: 20px; flex-wrap: wrap; }
+.filters select { padding: 8px 12px; border-radius: 6px; border: 1px solid #334155; background: #1e293b; color: #e2e8f0; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 24px; }
+.card { background: #1e293b; border-radius: 8px; padding: 16px; }
+.card h3 { font-size: 12px; color: #94a3b8; margin-bottom: 8px; }
+.card .value { font-size: 24px; font-weight: 700; }
+.charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+.chart-box { background: #1e293b; border-radius: 8px; padding: 16px; }
+.chart-box h2 { font-size: 14px; margin-bottom: 12px; color: #cbd5e1; }
