@@ -11,3 +11,6 @@ for turning raw data into interactive charts, dashboards and reports.
 
 ## Stack
 Python, React, Apache Superset, PostgreSQL, Redis
+
+## Telemetry test
+Small change to verify contribution and PR flow.
