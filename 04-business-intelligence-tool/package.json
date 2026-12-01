@@ -1,0 +1,8 @@
+{
+  "name": "business-intelligence-tool",
+  "version": "1.0.0",
+  "description": "Self-service analytics platform",
+  "main": "src/index.js",
+  "scripts": { "start": "node src/index.js" },
+  "dependencies": { "express": "^4.18.2" }
+}
