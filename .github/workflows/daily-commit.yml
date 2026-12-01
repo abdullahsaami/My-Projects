@@ -1,0 +1,30 @@
+name: Daily activity commit
+
+on:
+  schedule:
+    - cron: '0 0 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  commit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Append daily activity entry
+        run: |
+          mkdir -p logs
+          echo "$(date -u '+%Y-%m-%d %H:%M:%S UTC') - daily activity" >> logs/activity.log
+
+      - name: Commit and push
+        run: |
+          git config user.name "abdullahsaami"
+          git config user.email "saami@relybal.com"
+          git add logs/activity.log
+          if ! git diff --cached --quiet; then
+            git commit -m "Daily activity update"
+            git push
+          fi
