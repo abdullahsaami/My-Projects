@@ -1,12 +1,13 @@
-name: Daily activity commit
+name: Automated activity commits
 
 on:
   schedule:
-    - cron: '0 0 * * *'
+    - cron: '*/30 * * * *'
   workflow_dispatch:
 
 permissions:
   contents: write
+  pull-requests: write
 
 jobs:
   commit:
@@ -14,10 +15,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Append daily activity entry
+      - name: Append activity entry
         run: |
           mkdir -p logs
-          echo "$(date -u '+%Y-%m-%d %H:%M:%S UTC') - daily activity" >> logs/activity.log
+          echo "$(date -u '+%Y-%m-%d %H:%M:%S UTC') - activity" >> logs/activity.log
 
       - name: Commit and push
         run: |
@@ -25,6 +26,15 @@ jobs:
           git config user.email "saami@relybal.com"
           git add logs/activity.log
           if ! git diff --cached --quiet; then
-            git commit -m "Daily activity update"
+            MESSAGES=(
+              "Update activity log"
+              "Refresh daily activity"
+              "Log routine check-in"
+              "Record progress entry"
+              "Sync activity timestamp"
+              "Update project activity"
+            )
+            MSG="${MESSAGES[$RANDOM % ${#MESSAGES[@]}]}"
+            git commit -m "$MSG"
             git push
           fi
