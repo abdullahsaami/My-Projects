@@ -1,21 +1,33 @@
 const express = require('express');
+const cors = require('cors');
+const path = require('path');
+
 const app = express();
 const port = process.env.PORT || 3000;
 
-app.get('/', (req, res) => {
-  res.json({ status: 'ok', service: 'data-visualization-dashboard' });
+app.use(cors());
+app.use(express.json());
+app.use(express.static(path.join(__dirname, '..', 'public')));
+
+const salesData = require('./data/salesData');
+
+app.get('/api/sales', (req, res) => {
+  const { region, year } = req.query;
+  let data = salesData;
+  if (region) data = data.filter((d) => d.region === region);
+  if (year) data = data.filter((d) => d.year === Number(year));
+  res.json(data);
 });
 
-app.get('/api/charts', (req, res) => {
-  res.json([
-    { id: 1, type: 'bar', title: 'Sales by Region' },
-    { id: 2, type: 'line', title: 'Revenue Over Time' },
-    { id: 3, type: 'pie', title: 'Market Share' },
-  ]);
+app.get('/api/summary', (req, res) => {
+  const totalRevenue = salesData.reduce((s, d) => s + d.revenue, 0);
+  const totalUnits = salesData.reduce((s, d) => s + d.units, 0);
+  const regions = [...new Set(salesData.map((d) => d.region))];
+  res.json({ totalRevenue, totalUnits, regions, recordCount: salesData.length });
 });
 
 app.listen(port, () => {
-  console.log(`Dashboard running on port ${port}`);
+  console.log(`Data Visualization Dashboard running at http://localhost:${port}`);
 });
 
 module.exports = app;
