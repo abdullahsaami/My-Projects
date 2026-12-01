@@ -11,3 +11,6 @@ across infrastructure and applications.
 
 ## Stack
 Go, React, Grafana, Prometheus, Loki, Tempo
+
+## Telemetry test
+Small note to verify PR flow.
